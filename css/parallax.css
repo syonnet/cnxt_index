@@ -21,6 +21,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  isolation: isolate;
 }
 
 .cnx-parallax-layer {
@@ -67,29 +68,32 @@
   object-position: right center;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .cnx-parallax-wrapper {
-    height: 75vh;
-    min-height: 480px;
+    height: 70vh;
+    min-height: 460px;
+    max-height: 680px;
   }
 
   .cnx-parallax-title-wrap {
-    z-index: 15;
+    z-index: 20;
   }
 
   .cnx-p-mtn-left {
-    width: 65%;
-    left: -10%;
-    -webkit-mask-image: linear-gradient(to right, black 55%, transparent 100%);
-    mask-image: linear-gradient(to right, black 55%, transparent 100%);
+    width: 48%;
+    left: -6%;
+    opacity: 0.85;
+    -webkit-mask-image: linear-gradient(to right, black 45%, transparent 100%);
+    mask-image: linear-gradient(to right, black 45%, transparent 100%);
   }
 
   .cnx-p-mtn-right {
-    width: 65%;
+    width: 48%;
     left: auto;
-    right: -10%;
-    -webkit-mask-image: linear-gradient(to left, black 55%, transparent 100%);
-    mask-image: linear-gradient(to left, black 55%, transparent 100%);
+    right: -6%;
+    opacity: 0.85;
+    -webkit-mask-image: linear-gradient(to left, black 45%, transparent 100%);
+    mask-image: linear-gradient(to left, black 45%, transparent 100%);
   }
 }
 
