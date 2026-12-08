@@ -20,7 +20,40 @@ document.addEventListener('DOMContentLoaded', () => {
       lightsBar.appendChild(bulb);
     }
     navbar.appendChild(lightsBar);
+
+    // 1b. Gorro navideño en el logo de CONEXPET
+    const logoLink = navbar.querySelector('a[href="index.html"], a[href="./"], a[href="/"]');
+    if (logoLink) {
+      logoLink.style.position = 'relative';
+      const hat = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      hat.setAttribute('viewBox', '0 0 64 64');
+      hat.setAttribute('class', 'cnx-xmas-hat');
+      hat.setAttribute('aria-hidden', 'true');
+      hat.innerHTML = `
+        <path d="M12 42 C14 20, 34 8, 52 16 C42 22, 42 32, 46 42 Z" fill="#D91E18"/>
+        <rect x="8" y="40" width="42" height="10" rx="5" fill="#F9FAFB"/>
+        <circle cx="53" cy="16" r="6" fill="#FFFFFF"/>
+      `;
+      logoLink.appendChild(hat);
+    }
   }
+
+  // 1c. Copos de nieve sutiles
+  const snowWrap = document.createElement('div');
+  snowWrap.className = 'cnx-xmas-snow';
+  snowWrap.setAttribute('aria-hidden', 'true');
+  const flakeCount = window.innerWidth < 640 ? 18 : 32;
+  for (let i = 0; i < flakeCount; i++) {
+    const flake = document.createElement('span');
+    flake.className = 'cnx-xmas-flake';
+    flake.textContent = i % 3 === 0 ? '❄' : '•';
+    flake.style.left = `${(Math.random() * 98).toFixed(1)}%`;
+    flake.style.fontSize = i % 3 === 0 ? `${10 + Math.random() * 8}px` : `${6 + Math.random() * 6}px`;
+    flake.style.animationDuration = `${8 + Math.random() * 10}s`;
+    flake.style.animationDelay = `${-Math.random() * 12}s`;
+    snowWrap.appendChild(flake);
+  }
+  document.body.appendChild(snowWrap);
 
   // 2. Tarjeta Flotante de Saludo Institucional (cerrable por sesión)
   if (sessionStorage.getItem('cnx_navidad_closed') === '1') return;

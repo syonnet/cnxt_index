@@ -93,12 +93,61 @@
 }
 
 .cnx-xmas-tree-img {
-  width: 72px;
-  height: 92px;
+  width: 88px;
+  height: 108px;
   object-fit: cover;
   border-radius: 10px;
-  border: 1px solid rgba(212, 175, 55, 0.45);
+  border: 1.5px solid rgba(212, 175, 55, 0.55);
   flex-shrink: 0;
+  filter: brightness(1.08) contrast(1.05);
+}
+
+/* Gorro navideño en el logo de CONEXPET */
+.cnx-xmas-hat {
+  position: absolute;
+  top: -11px;
+  right: -8px;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  z-index: 65;
+  transform: rotate(14deg);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+}
+
+/* Copos de nieve sutiles */
+.cnx-xmas-snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 55;
+  overflow: hidden;
+}
+
+.cnx-xmas-flake {
+  position: absolute;
+  top: -20px;
+  color: rgba(255, 255, 255, 0.85);
+  user-select: none;
+  will-change: transform;
+  animation: cnx-snowfall linear infinite;
+}
+
+@keyframes cnx-snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  90% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(25px, 108vh, 0) rotate(360deg);
+    opacity: 0;
+  }
 }
 
 .cnx-xmas-close {
