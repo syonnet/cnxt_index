@@ -102,16 +102,16 @@
   filter: brightness(1.08) contrast(1.05);
 }
 
-/* Gorro navideño en el logo de CONEXPET */
+/* Gorro navideño en la letra C del logo de CONEXPET */
 .cnx-xmas-hat {
   position: absolute;
-  top: -11px;
-  right: -8px;
-  width: 28px;
-  height: 28px;
+  top: -8px;
+  left: -9px;
+  width: 26px;
+  height: 26px;
   pointer-events: none;
   z-index: 65;
-  transform: rotate(14deg);
+  transform: rotate(-18deg);
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
 }
 
