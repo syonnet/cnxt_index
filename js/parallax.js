@@ -31,7 +31,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Flancos/Montañas: ancladas a los bordes exteriores (cero cortes ni franjas laterales)
         // Se abren progresivamente hacia afuera al descender
-        const mtnOffset = (progressDistance * 0.20).toFixed(1);
+        const isMobile = window.innerWidth <= 768;
+        const mtnFactor = isMobile ? 0.12 : 0.20;
+        const mtnOffset = (progressDistance * mtnFactor).toFixed(1);
         if (mtnLeft) mtnLeft.style.transform = `translate3d(-${mtnOffset}px, 0, 0)`;
         if (mtnRight) mtnRight.style.transform = `translate3d(${mtnOffset}px, 0, 0)`;
 

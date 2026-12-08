@@ -67,6 +67,32 @@
   object-position: right center;
 }
 
+@media (max-width: 768px) {
+  .cnx-parallax-wrapper {
+    height: 75vh;
+    min-height: 480px;
+  }
+
+  .cnx-parallax-title-wrap {
+    z-index: 15;
+  }
+
+  .cnx-p-mtn-left {
+    width: 65%;
+    left: -10%;
+    -webkit-mask-image: linear-gradient(to right, black 55%, transparent 100%);
+    mask-image: linear-gradient(to right, black 55%, transparent 100%);
+  }
+
+  .cnx-p-mtn-right {
+    width: 65%;
+    left: auto;
+    right: -10%;
+    -webkit-mask-image: linear-gradient(to left, black 55%, transparent 100%);
+    mask-image: linear-gradient(to left, black 55%, transparent 100%);
+  }
+}
+
 /* Transición inferior profunda hacia la sección Conócenos */
 .cnx-parallax-fade {
   position: absolute;
